@@ -3,8 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exit Print — The Solana liquidity blind test</title>
-  <meta name="description" content="Does the larger token pay more? Compare Solana tokens at four order sizes using CoinGecko marks and actual Jupiter quotes.">
+  <title>Exit Print — same market cap, different exit</title>
+  <meta name="description" content="Compare indicative Jupiter USDC quotes for four position sizes in a one-time Solana meme token snapshot. No transaction.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Exit Print — same market cap, different exit">
+  <meta property="og:description" content="A blind comparison of indicative Jupiter quotes for 19 hand-picked Solana meme tokens. One snapshot; no transaction.">
+  <meta property="og:image" content="og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exit Print — same market cap, different exit">
+  <meta name="twitter:description" content="Which similar-cap meme token received the higher indicative USDC quote?">
+  <meta name="twitter:image" content="og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -24,18 +36,19 @@
     </div>
     <article id="ticket" aria-live="polite"></article>
   </section>
-  <div class="source"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a> · <a href="https://developers.jup.ag/docs/swap/order-and-execute">Jupiter quotes</a> · <span id="period"></span> No trades executed.</div>
+  <div class="source"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a> · <a href="https://developers.jup.ag/docs/swap/order-and-execute">Jupiter quotes</a> · <span id="period"></span> Indicative quotes; no transaction.</div>
   <section class="data" hidden>
     <div class="tools"><span class="kicker">The evidence</span><a href="issue.json" download>Download issue ↓</a></div>
     <h2 id="finding"></h2>
     <p id="context"></p>
     <div id="counts"></div>
-    <div class="tools"><h3>Every token in the test</h3><button id="sort">Sort by quote ↓</button></div>
+    <div class="tools"><h3>Every token in the snapshot</h3><button id="sort">Sort by quote ↓</button></div>
     <table>
-      <thead><tr><th>Token</th><th>Cap</th><th class="wide">Quote vs mark</th><th>USDC out</th><th>Gap</th><th></th></tr></thead>
+      <thead><tr><th>Token</th><th>Cap</th><th class="wide">Quote vs mark</th><th>USDC quoted</th><th>Gap</th><th></th></tr></thead>
       <tbody></tbody>
     </table>
     <p class="source">Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>. Tap a ticker for mint, price, route venues and raw amounts. Gaps include price drift, fees and venue differences, not just price impact.</p>
+    <p class="source">Issue fingerprint (SHA-256 of fetched issue.json bytes): <code id="fingerprint"></code></p>
   </section>
 </main>
 <footer><a href="./" class="brand"><i></i>Exit Print</a><span>Solana mainnet / Read-only research</span></footer>

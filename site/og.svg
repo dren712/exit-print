@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e9e7de"/>
+  <rect x="38" y="34" width="1124" height="562" rx="4" fill="#f8f6ef" stroke="#15221e" stroke-width="3"/>
+  <path d="M70 151h1060M70 548h1060" stroke="#c6c9bf" stroke-width="2"/>
+  <path d="M820 151v397" stroke="#a9afa5" stroke-width="2" stroke-dasharray="8 10"/>
+  <g fill="#15221e" font-family="Georgia,serif">
+    <text x="76" y="108" font-size="50" font-weight="bold" letter-spacing="-3">Exit Print</text>
+    <text x="76" y="242" font-size="76" letter-spacing="-4">Same market cap.</text>
+    <text x="76" y="324" font-size="76" letter-spacing="-4" fill="#224bc7">Different exit.</text>
+    <text x="78" y="398" font-size="25" font-family="Arial,sans-serif" fill="#525e58">A blind comparison of indicative Jupiter USDC quotes.</text>
+  </g>
+  <g font-family="'Courier New',monospace" font-weight="bold">
+    <rect x="76" y="438" width="295" height="76" fill="#224bc7"/>
+    <text x="223.5" y="468" text-anchor="middle" font-size="15" fill="#d8fe73" letter-spacing="2">POSITION</text>
+    <text x="223.5" y="499" text-anchor="middle" font-size="19" fill="#fff">100 · 1K · 10K · 100K</text>
+    <text x="975" y="222" text-anchor="middle" font-size="16" fill="#224bc7" letter-spacing="2">THE RECEIPT</text>
+    <text x="975" y="279" text-anchor="middle" font-size="22" fill="#15221e">19 HAND-PICKED</text>
+    <text x="975" y="310" text-anchor="middle" font-size="22" fill="#15221e">MEME TOKENS</text>
+    <path d="M928 345h42" stroke="#c6c9bf" stroke-width="2"/>
+    <text x="975" y="386" text-anchor="middle" font-size="18" fill="#525e58">ONE ~95-SECOND</text>
+    <text x="975" y="414" text-anchor="middle" font-size="18" fill="#525e58">SNAPSHOT</text>
+    <text x="975" y="483" text-anchor="middle" font-size="15" fill="#525e58">INDICATIVE QUOTES</text>
+    <text x="975" y="511" text-anchor="middle" font-size="15" fill="#525e58">NO TRANSACTION</text>
+  </g>
+  <path d="M63 186h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9m-9 24h9" stroke="#224bc7" stroke-width="3"/>
+  <g fill="#224bc7">
+    <circle cx="1132" cy="180" r="4"/><circle cx="1132" cy="202" r="4"/><circle cx="1132" cy="224" r="4"/>
+    <circle cx="1132" cy="246" r="4"/><circle cx="1132" cy="268" r="4"/><circle cx="1132" cy="290" r="4"/>
+    <circle cx="1132" cy="312" r="4"/><circle cx="1132" cy="334" r="4"/><circle cx="1132" cy="356" r="4"/>
+    <circle cx="1132" cy="378" r="4"/><circle cx="1132" cy="400" r="4"/><circle cx="1132" cy="422" r="4"/>
+    <circle cx="1132" cy="444" r="4"/><circle cx="1132" cy="466" r="4"/><circle cx="1132" cy="488" r="4"/>
+    <circle cx="1132" cy="510" r="4"/>
+  </g>
+  <text x="76" y="576" font-family="'Courier New',monospace" font-size="14" font-weight="bold" letter-spacing="1" fill="#525e58">COINGECKO MARKS × SOLANA MEMES × JUPITER QUOTES</text>
+  <text x="1124" y="576" text-anchor="end" font-family="'Courier New',monospace" font-size="14" fill="#525e58">STATIC RECEIPT / NO SWAP</text>
+</svg>

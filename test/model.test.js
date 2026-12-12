@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {units,orderURL,proceeds,pairs,pair,sizes,usdc,validateIssue} from '../site/model.js'
+import {
+  units,orderURL,proceeds,pairs,allPairs,pair,stats,sizes,usdc,tieShare,capGap,validateIssue
+} from '../site/model.js'
 import issue from '../site/issue.json' with {type:'json'}
 
 test('decimal and exponential marks floor without float error',()=>{
@@ -12,21 +14,48 @@ test('routes to USDC and preserves atomic amount',()=>{
   const url=new URL(orderURL('mint','34005566778899001'))
   assert.deepEqual(Object.fromEntries(url.searchParams),{inputMint:'mint',outputMint:usdc,amount:'34005566778899001'})
 })
-test('all eligible pairs counted once including boundary, no missing quotes',()=>{
+test('tie threshold excludes gaps just under 0.5% and includes the boundary',()=>{
+  const a={cap:101,quotes:{100:{out:'100000000'}}}
+  const b={cap:100,quotes:{100:{out:'100499999'}}}
+  assert.equal(tieShare,0.005)
+  assert.equal(pairs([a,b],100)[0].decisive,false)
+  b.quotes[100].out='100500000'
+  assert.equal(pairs([a,b],100)[0].decisive,true)
+})
+test('cap gaps under 1% are not paired',()=>{
+  const a={cap:1009,quotes:{100:{out:'99000000'}}}
+  const b={cap:1000,quotes:{100:{out:'97500000'}}}
+  assert.equal(capGap,0.01)
+  assert.deepEqual(pairs([a,b],100),[])
+})
+test('band and unrestricted stats count the same fixture differently',()=>{
+  const rows=[
+    {cap:250,quotes:{1000:{out:'1000000000'}}},
+    {cap:200,quotes:{1000:{out:'1010000000'}}},
+    {cap:100,quotes:{1000:{out:'980000000'}}}
+  ]
+  assert.equal(pairs(rows,1000).length,1)
+  assert.equal(allPairs(rows,1000).length,3)
+  assert.deepEqual(stats(rows,1000),{
+    band:{pairs:1,decisive:1,reversals:1},
+    all:{pairs:3,decisive:3,reversals:1}
+  })
+})
+test('missing quotes are excluded from pair counts',()=>{
   const a={cap:100,quotes:{100:{out:'99000000'}}}
-  const b={cap:125,quotes:{100:{out:'97500000'}}}
+  const b={cap:125,quotes:{100:{out:'98750000'}}}
   const missing={cap:101,quotes:{100:{out:null}}}
   assert.equal(proceeds(missing,100),null)
-  assert.deepEqual(pairs([a,b,missing],100),[{a:b,b:a,difference:1.5}])
+  assert.deepEqual(pairs([a,b,missing],100),[{a:b,b:a,difference:0.25,decisive:false}])
   assert.equal(pair([a,{...b,cap:126}],100),undefined)
 })
 test('published issue has consistent marks, unique mints and time-bounded quotes',()=>{
   assert.equal(validateIssue(issue),issue)
   const {rows,started,finished}=issue
   assert.equal(new Set(rows.map(r=>r.mint)).size,rows.length)
+  assert.equal(new Set(rows.map(r=>r.ticker)).size,rows.length)
   assert.ok(Date.parse(finished)-Date.parse(started)<=300000)
   for(const k of sizes){
-    assert.ok(pairs(rows,k).length>=5)
     for(const r of rows){
       const q=r.quotes[k]
       assert.equal(q.amount,units(k,r.price,r.decimals))
@@ -36,7 +65,67 @@ test('published issue has consistent marks, unique mints and time-bounded quotes
     }
   }
 })
-test('refuse incomplete, stale and mis-sized observations; allow a marked missing route',()=>{
+test('refuse timestamps that do not use the exact UTC format, including missing Z',()=>{
+  const mutations=[
+    copy=>{copy.started=copy.started.replace('Z','')},
+    copy=>{copy.finished=copy.finished.replace('Z','')},
+    copy=>{copy.rows[0].asOf=copy.rows[0].asOf.replace('Z','')},
+    copy=>{copy.rows[0].quotes[100].at=copy.rows[0].quotes[100].at.replace('Z','')},
+    copy=>{copy.started='Dec 12, 2026 18:07:23 UTC'}
+  ]
+  for(const mutate of mutations){
+    const copy=structuredClone(issue)
+    mutate(copy)
+    assert.throws(()=>validateIssue(copy))
+  }
+  for(const k of sizes){
+    const copy=structuredClone(issue)
+    copy.rows[0].quotes[k].at=copy.rows[0].quotes[k].at.replace('Z','')
+    assert.throws(()=>validateIssue(copy))
+  }
+})
+test('refuse a quote output above 1.05 times its position size',()=>{
+  const copy=structuredClone(issue)
+  copy.rows[0].quotes[100].out='105000001'
+  assert.throws(()=>validateIssue(copy),/quote/)
+})
+test('refuse duplicate tickers',()=>{
+  const copy=structuredClone(issue)
+  copy.rows[1].ticker=copy.rows[0].ticker
+  assert.throws(()=>validateIssue(copy),/header/)
+})
+test('refuse the USDC mint as a token mint',()=>{
+  const copy=structuredClone(issue)
+  copy.rows[0].mint=usdc
+  assert.throws(()=>validateIssue(copy),/mark/)
+})
+test('refuse the System Program mint',()=>{
+  const copy=structuredClone(issue)
+  copy.rows[0].mint='11111111111111111111111111111111'
+  assert.throws(()=>validateIssue(copy),/mark/)
+})
+test('refuse a mint that decodes to only 31 bytes',()=>{
+  const copy=structuredClone(issue)
+  copy.rows[0].mint='1'.repeat(31)
+  assert.throws(()=>validateIssue(copy),/mark/)
+})
+test('refuse fewer than ten rows',()=>{
+  const copy=structuredClone(issue)
+  copy.rows=copy.rows.slice(0,9)
+  copy.marketPath=`coins/markets?vs_currency=usd&ids=${copy.rows.map(r=>r.id).join(',')}&precision=full`
+  assert.throws(()=>validateIssue(copy),/header/)
+})
+test('refuse when fewer than 80% of quotes are present at a size',()=>{
+  const copy=structuredClone(issue)
+  for(const row of copy.rows.slice(0,4))row.quotes[100].out=null
+  assert.throws(()=>validateIssue(copy),/quotes/)
+})
+test('refuse fewer than five decisive band pairs at $100,000',()=>{
+  const copy=structuredClone(issue)
+  for(const row of copy.rows)row.quotes[100000].out='100000000000'
+  assert.throws(()=>validateIssue(copy),/matchups/)
+})
+test('allow a marked missing route and refuse stale or mis-sized observations',()=>{
   const copy=structuredClone(issue)
   const q=copy.rows[0].quotes[100]
   q.out=null

@@ -1,12 +1,12 @@
 # Exit Print
 
-A five-round Solana liquidity blind test and reproducible data story. Built in December 2026 for Long Tail, Analytics, Data & Media. No wallet, recommendations, modelled depth or executed trades.
+A five-round Solana blind comparison of indicative quotes and a reproducible data story. Built in December 2026 for Long Tail, Analytics, Data & Media. No wallet, recommendations, modelled depth or executed trades.
 
 ![Challenge](assets/challenge.png)
 
 ## Try it
 
-With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localhost:4173. No install, keys or database required. Pick the token you think gets the better USDC quote. Inspect Evidence for the four-size comparison. Copy challenge links share the question, not the result. Scroll for every comparable pair's aggregate and open a token for the source inputs. Publish `site/` on a static host. Use immutable paths per issue if archiving; a shared link on a mutable deployment opens the latest issue.
+With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localhost:4173. No install, keys or database required. Guess which token Jupiter quotes more USDC for. Inspect Evidence for the four-size comparison. Copy challenge links share the question, not the result. Scroll for every comparable pair's aggregate and open a token for the source inputs. Publish `site/` on a static host. Use immutable paths per issue if archiving; a shared link on a mutable deployment opens the latest issue.
 
 ## Reproduce
 
@@ -24,7 +24,7 @@ Finalized `getMultipleAccounts` checks mint initialization and decimals. For a n
 
 ## Interpretation
 
-For every unique pair where `1 < larger cap / smaller cap ≤ 1.25`, count a reversal when the smaller asset quotes more. The five questions select the largest absolute output gaps per size, not a random sample. The aggregate includes **all** eligible pairs, even tiny differences. Pairs share tokens. Sequential quotes, mark age, spread, fees and USDC parity assumptions mean the difference isn't pure slippage. No guarantee of execution, no inference about future returns.
+For every pair whose caps differ by at least 1%, the band also requires `larger cap / smaller cap ≤ 1.25`. A pair is decisive only when its absolute quote difference is at least 0.5% of position size. Only decisive band pairs appear in the quiz; its headline also reports the decisive count across all 19 tokens without the 25% upper band. Questions select the five widest decisive gaps per size. The 19 tokens are a hand-picked convenience sample of well-known memes, not a long-tail sample, and the issue is one ~95-second snapshot. Pairs share tokens. Sequential quotes, mark age, spread, fees and USDC parity assumptions mean the difference isn't pure slippage. Quotes are indicative, no transaction is executed, and there is no inference about future returns.
 
 ![Evidence](assets/evidence.png)
 
@@ -32,7 +32,7 @@ For every unique pair where `1 < larger cap / smaller cap ≤ 1.25`, count a rev
 
 `CoinGecko marks + finalized RPC mints → offline collector → Jupiter quotes → validated atomic issue → read-only browser → local choices / URL`
 
-Only the collector writes. It refuses malformed or stale marks, mismatched units, windows over five minutes or fewer than five non-tied contests per size. Unavailable quotes are omitted from pairs. Ties count in the aggregate but cannot win a round. On timeout or invalid data the browser offers retry, not invented results. To roll back, restore the previous complete static folder. A new issue invalidates old challenge links unless the host retains the previous path.
+Only the collector writes. The browser validates timestamps, quote bounds, mint encodings, minimum row and quote counts, and at least five decisive band pairs at $100,000. Unavailable quotes are omitted from pairs. The evidence area shows a SHA-256 fingerprint of the fetched issue bytes. On timeout or invalid data the browser offers retry, not invented results. To roll back, restore the previous complete static folder. A new issue invalidates old challenge links unless the host retains the previous path.
 
 ## December 12 pitch
 

@@ -2,7 +2,7 @@
   "name": "exit-print",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {"node": ">=22.9"},
   "scripts": {
     "collect": "node --env-file-if-exists=.env scripts/collect.js",
     "start": "python3 -m http.server 4173 --directory site",

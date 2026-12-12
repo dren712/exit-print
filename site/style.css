@@ -34,6 +34,7 @@ p{font-size:18px;line-height:1.5;max-width:680px;color:var(--dim)}
 #ticket{padding:28px 32px;background:var(--blue);color:var(--white);min-height:376px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative}
 .score{border-bottom:1px dashed;padding-bottom:14px;color:var(--lime)}
 #ticket h3{font:normal 31px/1.08 Georgia;letter-spacing:-1px}
+#ticket p{color:var(--white);font-size:17px}
 .choices button,.choices div{flex:1;background:var(--paper);color:var(--ink);text-align:left;padding:20px 15px;min-width:0}
 .choices button:hover,.choices .winner{background:var(--lime)}
 .choices b,.choices strong{font-size:clamp(16px,1.75vw,23px);display:block;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -62,12 +63,14 @@ tbody tr:hover{background:var(--pale)}
 .wide{width:36%}
 td .bar{height:12px;background:var(--pale)}
 .loss{color:var(--red)}
+.neutral{color:var(--dim)!important}
 dialog{width:min(94%,620px);background:var(--paper);border:2px solid;padding:30px;color:var(--ink)}
 dialog::backdrop{background:rgb(16 31 33/.6)}
 dialog form{text-align:right}
 dialog p{font-size:16px;margin:15px 0}
 dd{margin:3px 0 14px;overflow-wrap:anywhere}
 dialog a{color:var(--blue)}
+dialog code,#fingerprint{overflow-wrap:anywhere;word-break:break-all;font:12px/1.5 var(--mono)}
 @media(max-width:900px){
   .story{grid-template-columns:1fr;gap:28px;padding-top:30px}
   body{max-width:680px;padding:0 18px}
@@ -99,6 +102,7 @@ dialog a{color:var(--blue)}
   .data td:nth-child(2)::before{content:'Cap '}
   .data td:nth-child(4){text-align:left}
   .data td:nth-child(4)::after{content:' USDC'}
+  .data td.no-route::after{content:none}
   .data td:nth-child(5)::before{content:'Gap '}
 }
 @media(max-width:330px){
