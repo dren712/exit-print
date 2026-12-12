@@ -1,0 +1,107 @@
+:root{--paper:#f8f6ef;--ink:#15221e;--blue:#224bc7;--lime:#d8fe73;--rule:#c6c9bf;--dim:#525e58;--white:#fff;--pale:#e9eee4;--red:#a4361b;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif;max-width:1200px;padding:0 40px}
+header,footer,.tools,.end,.choices,#counts,#sizes,.score{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:22px 0;border-bottom:2px solid}
+footer{border-top:2px solid;border-bottom:0;margin-top:60px;font-size:13px}
+.brand{display:flex;align-items:center;gap:9px;font:bold 30px/1 Georgia;letter-spacing:-1.7px;text-decoration:none}
+i{display:inline-block;width:30px;height:26px;transform:skew(-15deg);border-inline:8px solid var(--blue);background:var(--blue);background-clip:content-box;padding:0 4px}
+button,a{color:inherit;cursor:pointer;text-underline-offset:4px}
+button{font:inherit;border:0;background:transparent;padding:0}
+button,.tools a{min-height:44px}
+.tools a{display:flex;align-items:center}
+button:disabled{cursor:wait;opacity:.6}
+#notice{font-size:14px;color:var(--red)}
+#ticket button:focus-visible,[aria-pressed=true]:focus-visible{outline-color:var(--blue);box-shadow:0 0 0 7px white}
+#ticket button:focus-visible{outline-color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  button{transition:transform .14s ease}
+  button:active{transform:scale(.98)}
+}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header button,.tools button,.tools a,form button,.end button{font:bold 14px Arial;text-decoration:underline;text-underline-offset:4px}
+.mono,.kicker,.small,th,#sizes,.source,#counts span,dt{font:600 12px/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.kicker{color:var(--blue);letter-spacing:.12em}
+.story{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;align-items:center;padding:54px 0 26px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(58px,6vw,87px)/.98 Georgia;letter-spacing:-.06em;margin:18px 0 24px;text-wrap:balance}
+em{color:var(--blue)}
+p{font-size:18px;line-height:1.5;max-width:680px;color:var(--dim)}
+#sizes{border:1px solid var(--rule);gap:0;margin-top:26px;max-width:405px}
+#sizes button{padding:14px 0;flex:1;font-size:15px}
+[aria-pressed=true]{background:var(--ink);color:var(--white)}
+#sizes button:hover,#counts button:hover{box-shadow:inset 0 -4px var(--blue)}
+#ticket{padding:28px 32px;background:var(--blue);color:var(--white);min-height:376px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative}
+.score{border-bottom:1px dashed;padding-bottom:14px;color:var(--lime)}
+#ticket h3{font:normal 31px/1.08 Georgia;letter-spacing:-1px}
+.choices button,.choices div{flex:1;background:var(--paper);color:var(--ink);text-align:left;padding:20px 15px;min-width:0}
+.choices button:hover,.choices .winner{background:var(--lime)}
+.choices b,.choices strong{font-size:clamp(16px,1.75vw,23px);display:block;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.choices strong{font-size:20px;margin-top:6px}
+.choices small{font:13px var(--mono)}
+.choices .pick{display:block;margin-top:15px;border-top:1px solid;padding-top:8px;font-size:14px}
+.end{font-size:13px}
+.end button:last-child{padding:11px 13px;background:var(--lime);color:var(--ink);text-decoration:none}
+.source{font:13px/1.5 Arial;text-transform:none;letter-spacing:0;color:var(--dim);margin:6px 0 24px}
+.data{border-top:2px solid;padding:25px 0 0}
+h2{font-size:clamp(36px,4vw,54px);margin-bottom:14px}
+#counts{align-items:stretch;margin:25px 0 52px;gap:8px}
+#counts button{flex:1;text-align:left;border:1px solid var(--rule);padding:16px}
+#counts b{display:block;font:32px Georgia;margin:10px 0}
+#counts span{display:block}
+#counts .bar{height:8px;background:var(--rule);margin-top:10px}
+.bar div{background:var(--blue);height:100%}
+[aria-pressed=true] .bar div{background:var(--lime)}
+h3{font:28px Georgia;letter-spacing:-.04em}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0;font-variant-numeric:tabular-nums}
+td,th{padding:6px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:first-child button{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+td:last-child{color:var(--blue)}
+tbody tr:hover{background:var(--pale)}
+.wide{width:36%}
+td .bar{height:12px;background:var(--pale)}
+.loss{color:var(--red)}
+dialog{width:min(94%,620px);background:var(--paper);border:2px solid;padding:30px;color:var(--ink)}
+dialog::backdrop{background:rgb(16 31 33/.6)}
+dialog form{text-align:right}
+dialog p{font-size:16px;margin:15px 0}
+dd{margin:3px 0 14px;overflow-wrap:anywhere}
+dialog a{color:var(--blue)}
+@media(max-width:900px){
+  .story{grid-template-columns:1fr;gap:28px;padding-top:30px}
+  body{max-width:680px;padding:0 18px}
+  #issue,.wide{display:none}
+  #counts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #ticket{padding:20px;min-height:326px}
+  .choices{gap:8px}
+  .choices button,.choices div{padding:14px 10px}
+  .choices strong{font-size:16px}
+  .choices small{font-size:11px}
+  td,th{padding:10px 3px;font-size:12px}
+  th{font-size:10px}
+  h1{font-size:clamp(45px,11vw,64px)}
+  h3{font-size:22px}
+  .tools button,.end button{font-size:12px}
+  .brand{font-size:25px}
+  .end{flex-wrap:wrap}
+}
+@media(max-width:400px){
+  body{padding:0 12px}
+  #ticket{padding:16px}
+  .choices b,.choices strong{overflow-wrap:anywhere}
+  .tools,header,footer{flex-wrap:wrap}
+  .data table,.data tbody{display:block}
+  .data thead{display:none}
+  .data tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);align-items:center}
+  .data td{border:0;padding:3px;font-size:14px}
+  .data td:last-child{display:none}
+  .data td:nth-child(2)::before{content:'Cap '}
+  .data td:nth-child(4){text-align:left}
+  .data td:nth-child(4)::after{content:' USDC'}
+  .data td:nth-child(5)::before{content:'Gap '}
+}
+@media(max-width:330px){
+  #sizes{display:grid;grid-template-columns:1fr 1fr}
+  .choices{flex-direction:column;align-items:stretch}
+}

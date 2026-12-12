@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exit Print — The Solana liquidity blind test</title>
+  <meta name="description" content="Does the larger token pay more? Compare Solana tokens at four order sizes using CoinGecko marks and actual Jupiter quotes.">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a href="./" class="brand"><i></i>Exit Print</a>
+  <span class="mono" id="issue"></span>
+  <button id="how" disabled>Methodology ↗</button>
+</header>
+<main>
+  <section class="story">
+    <div>
+      <span class="kicker">The Solana blind test</span>
+      <h1>Would you bet on the <em>bigger</em> coin?</h1>
+      <p id="lede" role="status">Loading recorded Solana quotes…</p>
+      <p id="notice" role="status" hidden></p>
+      <div id="sizes" aria-label="Position value" role="group"></div>
+    </div>
+    <article id="ticket" aria-live="polite"></article>
+  </section>
+  <div class="source"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a> · <a href="https://developers.jup.ag/docs/swap/order-and-execute">Jupiter quotes</a> · <span id="period"></span> No trades executed.</div>
+  <section class="data" hidden>
+    <div class="tools"><span class="kicker">The evidence</span><a href="issue.json" download>Download issue ↓</a></div>
+    <h2 id="finding"></h2>
+    <p id="context"></p>
+    <div id="counts"></div>
+    <div class="tools"><h3>Every token in the test</h3><button id="sort">Sort by quote ↓</button></div>
+    <table>
+      <thead><tr><th>Token</th><th>Cap</th><th class="wide">Quote vs mark</th><th>USDC out</th><th>Gap</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="source">Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>. Tap a ticker for mint, price, route venues and raw amounts. Gaps include price drift, fees and venue differences, not just price impact.</p>
+  </section>
+</main>
+<footer><a href="./" class="brand"><i></i>Exit Print</a><span>Solana mainnet / Read-only research</span></footer>
+<dialog aria-labelledby="detail-title"><form method="dialog"><button>Close ×</button></form><div id="content"></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>

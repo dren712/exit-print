@@ -1,0 +1,861 @@
+{
+  "started": "2026-12-12T18:07:23.080Z",
+  "finished": "2026-12-12T18:08:57.380Z",
+  "slot": 480700081,
+  "marketPath": "coins/markets?vs_currency=usd&ids=bonk,dogwifcoin,useless-3,fartcoin,comedian,book-of-meme,moo-deng,popcat,zerebro,peanut-the-squirrel,cat-in-a-dogs-world,troll-2,neet,gigachad-2,goatseus-maximus,pippin,chill-guy,ponke,wen-4&precision=full",
+  "rows": [
+    {
+      "id": "bonk",
+      "ticker": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "decimals": 5,
+      "price": 0.0000018920258479066883,
+      "cap": 166491456,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "5285340055509",
+          "out": "99865854",
+          "at": "2026-12-12T18:07:23.316Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "52853400555092",
+          "out": "998592144",
+          "at": "2026-12-12T18:07:24.569Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "528534005550921",
+          "out": "9978731927",
+          "at": "2026-12-12T18:07:25.823Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "5285340055509212",
+          "out": "98057687249",
+          "at": "2026-12-12T18:07:27.074Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dogwifcoin",
+      "ticker": "WIF",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "decimals": 6,
+      "price": 0.11355347149102145,
+      "cap": 113426761,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "880642385",
+          "out": "99654415",
+          "at": "2026-12-12T18:07:28.329Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "8806423853",
+          "out": "996383440",
+          "at": "2026-12-12T18:07:29.585Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "88064238536",
+          "out": "9955198948",
+          "at": "2026-12-12T18:07:30.842Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "880642385362",
+          "out": "94079624685",
+          "at": "2026-12-12T18:07:32.097Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    },
+    {
+      "id": "useless-3",
+      "ticker": "USELESS",
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "decimals": 6,
+      "price": 0.07859405177771736,
+      "cap": 78585444,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "1272360919",
+          "out": "99581220",
+          "at": "2026-12-12T18:07:33.351Z",
+          "venues": [
+            "Scorch"
+          ]
+        },
+        "1000": {
+          "amount": "12723609196",
+          "out": "995876427",
+          "at": "2026-12-12T18:07:34.604Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "127236091966",
+          "out": "9951158810",
+          "at": "2026-12-12T18:07:35.858Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "1272360919663",
+          "out": "98749892775",
+          "at": "2026-12-12T18:07:37.110Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fartcoin",
+      "ticker": "FARTCOIN",
+      "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "decimals": 6,
+      "price": 0.0554579323034406,
+      "cap": 55445787,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "1803168561",
+          "out": "100059601",
+          "at": "2026-12-12T18:07:38.365Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "18031685612",
+          "out": "1000365960",
+          "at": "2026-12-12T18:07:39.619Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "180316856122",
+          "out": "9999642504",
+          "at": "2026-12-12T18:07:40.899Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "1803168561223",
+          "out": "99883647359",
+          "at": "2026-12-12T18:07:42.178Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "comedian",
+      "ticker": "BAN",
+      "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+      "decimals": 6,
+      "price": 0.055689054141542425,
+      "cap": 55474671,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "1795685014",
+          "out": "100111733",
+          "at": "2026-12-12T18:07:43.432Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "17956850146",
+          "out": "1000803503",
+          "at": "2026-12-12T18:07:44.685Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "179568501461",
+          "out": "9970295872",
+          "at": "2026-12-12T18:07:45.937Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "1795685014614",
+          "out": "90492023501",
+          "at": "2026-12-12T18:07:47.189Z",
+          "venues": [
+            "Raydium",
+            "BisonFi",
+            "HumidiFi",
+            "GoonFi V2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "book-of-meme",
+      "ticker": "BOME",
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "decimals": 6,
+      "price": 0.00040634585554984024,
+      "cap": 28030914,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "246095779332",
+          "out": "99789226",
+          "at": "2026-12-12T18:07:48.439Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "2460957793323",
+          "out": "997359093",
+          "at": "2026-12-12T18:07:49.689Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "24609577933232",
+          "out": "9967892375",
+          "at": "2026-12-12T18:07:50.940Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "246095779332329",
+          "out": "97513989803",
+          "at": "2026-12-12T18:07:52.190Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    },
+    {
+      "id": "moo-deng",
+      "ticker": "MOODENG",
+      "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+      "decimals": 6,
+      "price": 0.025286302703043214,
+      "cap": 25027743,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "3954710230",
+          "out": "99983080",
+          "at": "2026-12-12T18:07:53.401Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "39547102308",
+          "out": "999698656",
+          "at": "2026-12-12T18:07:54.611Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "395471023084",
+          "out": "9984725125",
+          "at": "2026-12-12T18:07:55.826Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "3954710230846",
+          "out": "97875427651",
+          "at": "2026-12-12T18:07:57.039Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "popcat",
+      "ticker": "POPCAT",
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "decimals": 9,
+      "price": 0.02465554914538074,
+      "cap": 24151477,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "4055882081974",
+          "out": "99729635",
+          "at": "2026-12-12T18:07:58.293Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "40558820819748",
+          "out": "997158705",
+          "at": "2026-12-12T18:07:59.688Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "405588208197484",
+          "out": "9957241587",
+          "at": "2026-12-12T18:08:00.946Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "4055882081974847",
+          "out": "93361870974",
+          "at": "2026-12-12T18:08:02.199Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zerebro",
+      "ticker": "ZEREBRO",
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "decimals": 6,
+      "price": 0.022796554635718922,
+      "cap": 22789809,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "4386627786",
+          "out": "99904800",
+          "at": "2026-12-12T18:08:03.454Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "43866277864",
+          "out": "998874009",
+          "at": "2026-12-12T18:08:04.704Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "438662778643",
+          "out": "9958804157",
+          "at": "2026-12-12T18:08:05.954Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "4386627786433",
+          "out": "94935648547",
+          "at": "2026-12-12T18:08:07.206Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "peanut-the-squirrel",
+      "ticker": "PNUT",
+      "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "decimals": 6,
+      "price": 0.022751323962596687,
+      "cap": 22747767,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "4395348603",
+          "out": "100168587",
+          "at": "2026-12-12T18:08:08.424Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "43953486032",
+          "out": "1001518288",
+          "at": "2026-12-12T18:08:09.635Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "439534860320",
+          "out": "9996652490",
+          "at": "2026-12-12T18:08:10.845Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "4395348603202",
+          "out": "99296154203",
+          "at": "2026-12-12T18:08:12.055Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cat-in-a-dogs-world",
+      "ticker": "MEW",
+      "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "decimals": 5,
+      "price": 0.00025420255283766755,
+      "cap": 22591844,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "39338708004",
+          "out": "99743915",
+          "at": "2026-12-12T18:08:13.310Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "393387080041",
+          "out": "997214924",
+          "at": "2026-12-12T18:08:14.561Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "3933870800418",
+          "out": "9957009933",
+          "at": "2026-12-12T18:08:15.812Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "39338708004187",
+          "out": "95773188880",
+          "at": "2026-12-12T18:08:17.062Z",
+          "venues": [
+            "Raydium",
+            "BisonFi",
+            "GoonFi V2",
+            "Byreal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "troll-2",
+      "ticker": "TROLL",
+      "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+      "decimals": 6,
+      "price": 0.01961909897729405,
+      "cap": 19593613,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "5097074035",
+          "out": "99716600",
+          "at": "2026-12-12T18:08:18.273Z",
+          "venues": [
+            "Meteora DLMM",
+            "BisonFi"
+          ]
+        },
+        "1000": {
+          "amount": "50970740356",
+          "out": "994595487",
+          "at": "2026-12-12T18:08:19.485Z",
+          "venues": [
+            "Meteora DLMM",
+            "Pump.fun Amm",
+            "GoonFi V2"
+          ]
+        },
+        "10000": {
+          "amount": "509707403564",
+          "out": "9846728852",
+          "at": "2026-12-12T18:08:20.696Z",
+          "venues": [
+            "Pump.fun Amm",
+            "Meteora DLMM",
+            "GoonFi V2"
+          ]
+        },
+        "100000": {
+          "amount": "5097074035649",
+          "out": "89796726772",
+          "at": "2026-12-12T18:08:21.906Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    },
+    {
+      "id": "neet",
+      "ticker": "NEET",
+      "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+      "decimals": 6,
+      "price": 0.01884521582300287,
+      "cap": 18785189,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "5306386561",
+          "out": "99784171",
+          "at": "2026-12-12T18:08:23.118Z",
+          "venues": [
+            "Pump.fun Amm",
+            "GoonFi V2",
+            "Raydium CLMM"
+          ]
+        },
+        "1000": {
+          "amount": "53063865619",
+          "out": "996124320",
+          "at": "2026-12-12T18:08:24.331Z",
+          "venues": [
+            "Pump.fun Amm",
+            "ZeroFi",
+            "Raydium CLMM"
+          ]
+        },
+        "10000": {
+          "amount": "530638656193",
+          "out": "9826996873",
+          "at": "2026-12-12T18:08:25.543Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        },
+        "100000": {
+          "amount": "5306386561937",
+          "out": "89103716418",
+          "at": "2026-12-12T18:08:26.752Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gigachad-2",
+      "ticker": "GIGA",
+      "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "decimals": 5,
+      "price": 0.0011616837362433978,
+      "cap": 11148550,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "8608194888",
+          "out": "99021558",
+          "at": "2026-12-12T18:08:27.962Z",
+          "venues": [
+            "Raydium",
+            "GoonFi V2"
+          ]
+        },
+        "1000": {
+          "amount": "86081948881",
+          "out": "988244563",
+          "at": "2026-12-12T18:08:29.175Z",
+          "venues": [
+            "Raydium",
+            "GoonFi V2"
+          ]
+        },
+        "10000": {
+          "amount": "860819488816",
+          "out": "9696419198",
+          "at": "2026-12-12T18:08:30.386Z",
+          "venues": [
+            "Raydium",
+            "Meteora DLMM",
+            "Whirlpool",
+            "GoonFi V2",
+            "Obsidian"
+          ]
+        },
+        "100000": {
+          "amount": "8608194888169",
+          "out": "81611199661",
+          "at": "2026-12-12T18:08:31.597Z",
+          "venues": [
+            "Meteora DLMM",
+            "Raydium",
+            "Whirlpool",
+            "WhaleStreet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "goatseus-maximus",
+      "ticker": "GOAT",
+      "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "decimals": 6,
+      "price": 0.009808863782082034,
+      "cap": 9810198,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "10194860711",
+          "out": "99892959",
+          "at": "2026-12-12T18:08:32.850Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "101948607118",
+          "out": "996943218",
+          "at": "2026-12-12T18:08:34.104Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "1019486071186",
+          "out": "9937226529",
+          "at": "2026-12-12T18:08:35.356Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "10194860711866",
+          "out": "90310865559",
+          "at": "2026-12-12T18:08:36.608Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pippin",
+      "ticker": "PIPPIN",
+      "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+      "decimals": 6,
+      "price": 0.009669136354753562,
+      "cap": 9667218,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "10342185313",
+          "out": "99640943",
+          "at": "2026-12-12T18:08:37.863Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "103421853132",
+          "out": "996023669",
+          "at": "2026-12-12T18:08:39.114Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "1034218531325",
+          "out": "9948662256",
+          "at": "2026-12-12T18:08:40.367Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "10342185313255",
+          "out": "93665869388",
+          "at": "2026-12-12T18:08:41.620Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chill-guy",
+      "ticker": "CHILLGUY",
+      "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+      "decimals": 6,
+      "price": 0.007282088746050117,
+      "cap": 7282879,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "13732323717",
+          "out": "99808962",
+          "at": "2026-12-12T18:08:42.877Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "1000": {
+          "amount": "137323237174",
+          "out": "997532150",
+          "at": "2026-12-12T18:08:44.130Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "10000": {
+          "amount": "1373232371745",
+          "out": "9932840801",
+          "at": "2026-12-12T18:08:45.383Z",
+          "venues": [
+            "JupiterZ"
+          ]
+        },
+        "100000": {
+          "amount": "13732323717455",
+          "out": "80358205592",
+          "at": "2026-12-12T18:08:46.635Z",
+          "venues": [
+            "Raydium",
+            "BisonFi",
+            "HumidiFi",
+            "Obsidian"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ponke",
+      "ticker": "PONKE",
+      "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+      "decimals": 9,
+      "price": 0.01309880218551863,
+      "cap": 7281899,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "7634285836498",
+          "out": "99180194",
+          "at": "2026-12-12T18:08:47.844Z",
+          "venues": [
+            "Raydium",
+            "BisonFi"
+          ]
+        },
+        "1000": {
+          "amount": "76342858364984",
+          "out": "989662255",
+          "at": "2026-12-12T18:08:49.057Z",
+          "venues": [
+            "Raydium",
+            "Obsidian",
+            "GoonFi V2"
+          ]
+        },
+        "10000": {
+          "amount": "763428583649846",
+          "out": "9692583774",
+          "at": "2026-12-12T18:08:50.270Z",
+          "venues": [
+            "Raydium",
+            "HumidiFi",
+            "Obsidian",
+            "ZeroFi"
+          ]
+        },
+        "100000": {
+          "amount": "7634285836498463",
+          "out": "80377549249",
+          "at": "2026-12-12T18:08:51.481Z",
+          "venues": [
+            "Raydium",
+            "HumidiFi",
+            "GoonFi V2",
+            "BisonFi"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wen-4",
+      "ticker": "WEN",
+      "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+      "decimals": 5,
+      "price": 0.000004788444694789118,
+      "cap": 3483720,
+      "asOf": "2026-12-12T18:06:55.000Z",
+      "quotes": {
+        "100": {
+          "amount": "2088360759576",
+          "out": "98145966",
+          "at": "2026-12-12T18:08:52.695Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        },
+        "1000": {
+          "amount": "20883607595765",
+          "out": "956597565",
+          "at": "2026-12-12T18:08:53.906Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        },
+        "10000": {
+          "amount": "208836075957652",
+          "out": "7907741703",
+          "at": "2026-12-12T18:08:55.116Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        },
+        "100000": {
+          "amount": "2088360759576528",
+          "out": "23238115463",
+          "at": "2026-12-12T18:08:56.327Z",
+          "venues": [
+            "OKX DEX Router"
+          ]
+        }
+      }
+    }
+  ]
+}

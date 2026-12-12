@@ -1,0 +1,8 @@
+.env*
+!.env.example
+node_modules/
+*.tmp
+.DS_Store
+archive/
+assets/*.mp4
+assets/*.wav

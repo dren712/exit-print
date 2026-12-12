@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:03,562
+If you sold a hundred thousand dollars of Giga or Pippin,
+
+2
+00:00:03,562 --> 00:00:07,124
+which would quote more? Giga has the larger market cap. Let’s
+
+3
+00:00:07,124 --> 00:00:07,771
+pick it.
+
+4
+00:00:07,771 --> 00:00:11,334
+In this snapshot, Pippin quoted over twelve thousand more U S
+
+5
+00:00:11,334 --> 00:00:14,896
+D C. Exit Print lets you play five matchups and share
+
+6
+00:00:14,896 --> 00:00:16,515
+the question before the answer.
+
+7
+00:00:16,515 --> 00:00:20,077
+Change the size, and the story changes. At a hundred dollars
+
+8
+00:00:20,077 --> 00:00:23,639
+the gap is less than a dollar. At ten thousand dollars
+
+9
+00:00:23,639 --> 00:00:25,906
+it’s about two hundred and fifty two.
+
+10
+00:00:25,906 --> 00:00:29,468
+The quiz highlights the widest gaps. The report counts every pair
+
+11
+00:00:29,468 --> 00:00:33,030
+within twenty five percent by market cap. At a hundred thousand
+
+12
+00:00:33,030 --> 00:00:36,592
+dollars, the smaller token led in thirteen of twenty eight pairs.
+
+13
+00:00:36,592 --> 00:00:39,183
+That’s a small sample, not a trading rule.
+
+14
+00:00:39,183 --> 00:00:42,745
+Check the evidence yourself. Coin Gecko supplies prices and market caps.
+
+15
+00:00:42,745 --> 00:00:46,307
+We verify mint decimals on Solana and request exact input Jupiter
+
+16
+00:00:46,307 --> 00:00:49,869
+quotes. They were recorded seconds apart, not executed. Download the issue
+
+17
+00:00:49,869 --> 00:00:51,165
+to reproduce the comparison.
