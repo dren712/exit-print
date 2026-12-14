@@ -10,6 +10,7 @@ const money = n => '$' + fmt(n)
 const cap = r => r.cap >= 1e6 ? '$' + fmt(r.cap / 1e6, 2) + 'M' : '$' + fmt(r.cap / 1e3, 0) + 'k'
 const date = time => new Date(time).toISOString().slice(0, 19).replace('T', ' ') + ' UTC'
 const delta = n => Math.abs(n) < 0.01 ? '<0.01%' : (n > 0 ? '+' : '') + fmt(n, 2) + '%'
+const mintLink = mint => `<span class="mint-link"><a href="https://explorer.solana.com/address/${esc(mint)}" title="${esc(mint)}" aria-label="View mint on Solana Explorer">${esc(mint.slice(0, 4))}…${esc(mint.slice(-4))}</a><button type="button" data-copy-mint="${esc(mint)}" aria-label="Copy Solana mint address">Copy</button></span><span class="copy-status" role="status"></span>`
 
 async function fetchVerified(url, validator) {
   const response = await fetch(url, {signal: AbortSignal.timeout(10000)})
@@ -28,13 +29,17 @@ const state = {
 }
 
 async function boot() {
+  let pending = 'survey'
   try {
     const {data, fingerprint} = await fetchVerified('survey.json', validateSurvey)
     state.survey = {norm: normalizeSurvey(data), raw: data, fingerprint}
-    if (state.view === 'issue') await ensureIssue()
+    if (state.view === 'issue') {
+      pending = 'issue'
+      await ensureIssue()
+    }
     renderApp()
   } catch {
-    showRefusal('survey')
+    showRefusal(pending)
   }
 }
 
@@ -57,6 +62,16 @@ function showRefusal(kind) {
 function modal(html) {
   $('#content').innerHTML = html
   $('#content h3').id = 'detail-title'
+  const copy = $('#content [data-copy-mint]')
+  if (copy) copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copyMint)
+      copy.textContent = 'Copied'
+      $('#content .copy-status').textContent = 'Mint address copied.'
+    } catch {
+      $('#content .copy-status').textContent = 'Copy blocked. Open the mint in Solana Explorer to copy it.'
+    }
+  }
   $('dialog').showModal()
 }
 
@@ -131,7 +146,7 @@ function renderSurvey(survey, fingerprint) {
   function coinModal(r) {
     modal(`<h3>${esc(r.ticker)} · ${cap(r)} cap</h3><dl>
       <dt>CoinGecko mark · ${date(r.asOf)}</dt><dd><a href="https://www.coingecko.com/en/coins/${esc(r.id)}">$${r.price} · ${money(r.cap)} cap · ${money(r.fdv)} FDV · ${money(r.volume)} 24h vol</a></dd>
-      <dt>Solana mint · ${r.decimals} decimals</dt><dd><a href="https://explorer.solana.com/address/${esc(r.mint)}">${esc(r.mint)}</a></dd>
+      <dt>Solana mint · ${r.decimals} decimals</dt><dd>${mintLink(r.mint)}</dd>
       ${sizes.map(k => {
         const q = r.quotes[k]
         const outVal = proceeds(r, k)
@@ -317,7 +332,7 @@ function renderIssue(issue, fingerprint) {
     const q = r.quotes[size]
     modal(`<h3>${esc(r.ticker)} / ${money(size)}</h3><dl>
       <dt>CoinGecko mark · ${date(r.asOf)}</dt><dd><a href="https://www.coingecko.com/en/coins/${esc(r.id)}">$${r.price} · ${money(r.cap)} cap</a></dd>
-      <dt>Verified Solana mint · ${r.decimals} decimals</dt><dd><a href="https://explorer.solana.com/address/${esc(r.mint)}">${esc(r.mint)}</a></dd>
+      <dt>Verified Solana mint · ${r.decimals} decimals</dt><dd>${mintLink(r.mint)}</dd>
       <dt>Jupiter ExactIn · ${date(q.at)}</dt><dd>${q.amount} atomic units → ${q.out ? fmt(out(r), 6) + ' USDC' : 'unavailable'}</dd>
       <dt>Venues</dt><dd id="venues"></dd></dl>
       <a href="${orderURL(r.mint, q.amount)}">Request this recorded token amount again ↗</a>`)
