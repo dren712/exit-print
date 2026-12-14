@@ -1,5 +1,5 @@
 {
   "framework": null,
   "outputDirectory": "site",
-  "functions": {"api/share.js": {"includeFiles": "site/survey.json"}}
+  "functions": {"api/share.js": {"includeFiles": "site/{survey.json,inter-latin.ttf}"}}
 }
