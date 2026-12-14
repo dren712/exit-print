@@ -1,7 +1,10 @@
 :root{--paper:#f8f6ef;--ink:#15221e;--blue:#224bc7;--lime:#d8fe73;--rule:#c6c9bf;--dim:#525e58;--white:#fff;--pale:#e9eee4;--red:#a4361b;--mono:'Courier New',monospace}
 *{box-sizing:border-box}
 body{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif;max-width:1200px;padding:0 40px}
-header,footer,.tools,.end,.choices,#counts,#sizes,.score{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.tools,.end,.choices,#counts,#sizes,.score,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tabs{gap:0;border:1px solid var(--rule)}
+.tabs button{padding:9px 14px;font:600 12px/1.2 var(--mono);text-transform:uppercase;text-decoration:none;letter-spacing:.04em}
+.tabs button:hover{box-shadow:inset 0 -3px var(--blue)}
 header,footer{padding:22px 0;border-bottom:2px solid}
 footer{border-top:2px solid;border-bottom:0;margin-top:60px;font-size:13px}
 .brand{display:flex;align-items:center;gap:9px;font:bold 30px/1 Georgia;letter-spacing:-1.7px;text-decoration:none}
@@ -64,6 +67,16 @@ tbody tr:hover{background:var(--pale)}
 td .bar{height:12px;background:var(--pale)}
 .loss{color:var(--red)}
 .neutral{color:var(--dim)!important}
+.panel-block{margin:40px 0;padding-top:24px;border-top:1px solid var(--rule)}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#spearman-table th,#spearman-table td{padding:9px 8px}
+#spearman-table tr.band-row td{border-top:2px solid var(--ink);font-weight:bold}
+#scatter-wrap{border:1px solid var(--rule);background:var(--white);padding:12px;margin-top:12px}
+#scatter-wrap svg{display:block;width:100%;height:auto}
+#scatter-wrap circle{fill:var(--blue);fill-opacity:.68;cursor:pointer;transition:r .12s ease,fill .12s ease}
+#scatter-wrap circle:hover,#scatter-wrap circle:focus-visible{fill:var(--ink);fill-opacity:1;outline:none}
+.caveats ul{margin:12px 0 0;padding-left:20px;color:var(--dim)}
+.caveats li{margin:6px 0;font-size:15px}
 dialog{width:min(94%,620px);background:var(--paper);border:2px solid;padding:30px;color:var(--ink)}
 dialog::backdrop{background:rgb(16 31 33/.6)}
 dialog form{text-align:right}
@@ -75,6 +88,8 @@ dialog code,#fingerprint{overflow-wrap:anywhere;word-break:break-all;font:12px/1
   .story{grid-template-columns:1fr;gap:28px;padding-top:30px}
   body{max-width:680px;padding:0 18px}
   #issue,.wide{display:none}
+  .tabs{order:3;width:100%}
+  .tabs button{flex:1;padding:10px 6px;font-size:11px}
   #counts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   #ticket{padding:20px;min-height:326px}
   .choices{gap:8px}
@@ -96,8 +111,14 @@ dialog code,#fingerprint{overflow-wrap:anywhere;word-break:break-all;font:12px/1
   .tools,header,footer{flex-wrap:wrap}
   .data table,.data tbody{display:block}
   .data thead{display:none}
+  #spearman-table,#spearman-table tbody{display:table}
+  #spearman-table thead{display:table-header-group}
+  #spearman-table tr{display:table-row}
+  #spearman-table td,#spearman-table th{display:table-cell;padding:6px 4px;font-size:11px}
   .data tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);align-items:center}
+  #spearman-table tr{display:table-row}
   .data td{border:0;padding:3px;font-size:14px}
+  #spearman-table td{border-bottom:1px solid var(--rule);padding:6px 4px;font-size:11px}
   .data td:last-child{display:none}
   .data td:nth-child(2)::before{content:'Cap '}
   .data td:nth-child(4){text-align:left}

@@ -98,3 +98,138 @@ export function validateIssue(issue) {
   if(stats(rows,100000).band.decisive<5) throw Error('Insufficient matchups')
   return issue
 }
+
+const surveyCategoryPrefix =
+  'coins/markets?vs_currency=usd&category=solana-meme-coins&order=market_cap_desc&per_page=250&precision=full&page='
+
+export function validateSurvey(survey) {
+  if (!survey || typeof survey !== 'object') throw Error('Invalid survey header')
+  const {started, finished, slot, categoryPath, limit, rows} = survey
+  const start = Date.parse(started), end = Date.parse(finished)
+  if (!validTimestamp(started) || !validTimestamp(finished) ||
+      !Number.isSafeInteger(slot) || slot < 1 ||
+      !Number.isSafeInteger(limit) || limit < 10 ||
+      !Number.isFinite(start + end) || end < start || end - start > 3600000 ||
+      categoryPath !== surveyCategoryPrefix ||
+      !Array.isArray(rows) || rows.length < 10 ||
+      new Set(rows.map(r => r.id)).size !== rows.length ||
+      new Set(rows.map(r => r.mint)).size !== rows.length) {
+    throw Error('Invalid survey header')
+  }
+  let validCount = 0
+  for (const row of rows) {
+    const mint = decodeBase58(row.mint)
+    if (typeof row.id !== 'string' || !/^[a-z0-9_-]+$/.test(row.id) ||
+        typeof row.ticker !== 'string' || row.ticker.length === 0 ||
+        !mint || mint.length !== 32 || row.mint === usdc ||
+        row.mint === '11111111111111111111111111111111') {
+      throw Error('Invalid survey mint')
+    }
+    if (row.skipped) {
+      if (typeof row.skipped !== 'string' || !row.quotes || typeof row.quotes !== 'object') {
+        throw Error('Invalid skipped row')
+      }
+      continue
+    }
+    validCount++
+    if (!Number.isFinite(row.cap) || row.cap <= 0 ||
+        !Number.isFinite(row.fdv) || row.fdv <= 0 ||
+        !Number.isFinite(row.volume) || row.volume <= 0 ||
+        !Number.isFinite(row.price) || row.price <= 0 ||
+        !Number.isInteger(row.decimals) || row.decimals < 0 || row.decimals > 18 ||
+        !validTimestamp(row.asOf) || Date.parse(row.asOf) > end ||
+        !row.quotes || typeof row.quotes !== 'object') {
+      throw Error('Invalid mark')
+    }
+    const asOfTime = Date.parse(row.asOf)
+    for (const k of sizes) {
+      const q = row.quotes[k]
+      if (!q || typeof q !== 'object' || !validTimestamp(q.at)) throw Error('Invalid quote')
+      const time = Date.parse(q.at)
+      if (time < start || time > end || Math.abs(asOfTime - time) > 900000) throw Error('Invalid quote')
+      if (q.amount === null) {
+        if (q.out !== null || typeof q.why !== 'string' || q.why.length === 0) throw Error('Invalid quote')
+        continue
+      }
+      // Allow up to 1.25x for up to 15-min mark drift across the 23-min survey pass.
+      if (q.amount !== units(k, row.price, row.decimals) ||
+          (q.out !== null && (typeof q.out !== 'string' || !/^[1-9]\d*$/.test(q.out) ||
+            !Number.isSafeInteger(Number(q.out)) || Number(q.out) / 1e6 > 1.25 * k))) {
+        throw Error('Invalid quote')
+      }
+    }
+  }
+  if (validCount < 10) throw Error('Insufficient valid rows')
+  const validRows = rows.filter(r => !r.skipped)
+  if (sizes.some(k => validRows.filter(r => r.quotes[k]?.out != null).length * 5 < validRows.length * 4)) {
+    throw Error('Insufficient quotes')
+  }
+  if (stats(validRows, 100000).band.decisive < 5) throw Error('Insufficient matchups')
+  return survey
+}
+
+export function normalizeSurvey(survey) {
+  const valid = survey.rows.filter(r => !r.skipped && r.cap > 0 && r.fdv > 0 && r.volume > 0)
+  return {
+    ...survey,
+    rows: valid,
+    skippedRows: survey.rows.filter(r => r.skipped),
+    totalRows: survey.rows.length,
+  }
+}
+
+function averageRanks(values) {
+  const ordered = values.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0])
+  const ranks = Array(values.length)
+  for (let i = 0; i < ordered.length;) {
+    let j = i
+    while (j + 1 < ordered.length && ordered[j + 1][0] === ordered[i][0]) j++
+    const avg = (i + j) / 2
+    for (let k = i; k <= j; k++) ranks[ordered[k][1]] = avg
+    i = j + 1
+  }
+  return ranks
+}
+
+function pearson(x, y) {
+  const n = x.length
+  if (n < 2) return 0
+  const mx = x.reduce((a, b) => a + b, 0) / n
+  const my = y.reduce((a, b) => a + b, 0) / n
+  let num = 0, dx2 = 0, dy2 = 0
+  for (let i = 0; i < n; i++) {
+    const dx = x[i] - mx, dy = y[i] - my
+    num += dx * dy
+    dx2 += dx * dx
+    dy2 += dy * dy
+  }
+  return dx2 && dy2 ? num / Math.sqrt(dx2 * dy2) : 0
+}
+
+export function spearman(x, y) {
+  if (x.length !== y.length || x.length < 2) return 0
+  return pearson(averageRanks(x), averageRanks(y))
+}
+
+export function surveySummary(rows, size) {
+  const quoted = rows.filter(r => proceeds(r, size) !== null)
+  const ratios = quoted.map(r => proceeds(r, size) / size)
+  const sorted = ratios.slice().sort((a, b) => a - b)
+  const medianRatio = sorted.length ? sorted[sorted.length >> 1] : null
+  const below90 = ratios.filter(v => v < 0.9).length
+  const below50 = ratios.filter(v => v < 0.5).length
+  const correlations = {
+    cap: spearman(quoted.map(r => r.cap), ratios),
+    fdv: spearman(quoted.map(r => r.fdv), ratios),
+    volume: spearman(quoted.map(r => r.volume), ratios),
+    volCap: spearman(quoted.map(r => r.volume / r.cap), ratios),
+  }
+  return {
+    n: quoted.length,
+    medianRatio,
+    below90,
+    below50,
+    correlations,
+    band: stats(rows, size).band,
+  }
+}

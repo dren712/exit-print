@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exit Print — same market cap, different exit</title>
-  <meta name="description" content="Compare indicative Jupiter USDC quotes for four position sizes in a one-time Solana meme token snapshot. No transaction.">
+  <title>Exit Print — Same market cap, coin-toss exit</title>
+  <meta name="description" content="300-coin Solana meme survey: among similar-cap coins, the smaller cap got the higher indicative Jupiter USDC quote in 49% of decisive pairs. No transaction.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Exit Print — same market cap, different exit">
-  <meta property="og:description" content="A blind comparison of indicative Jupiter quotes for 19 hand-picked Solana meme tokens. One snapshot; no transaction.">
+  <meta property="og:title" content="Exit Print — Same market cap, coin-toss exit.">
+  <meta property="og:description" content="Among similar-cap Solana memes, the smaller coin got the higher indicative quote in 49% of decisive pairs ($10k: 1,993 of 4,076).">
   <meta property="og:image" content="og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Exit Print — same market cap, different exit">
-  <meta name="twitter:description" content="Which similar-cap meme token received the higher indicative USDC quote?">
+  <meta name="twitter:title" content="Exit Print — Same market cap, coin-toss exit.">
+  <meta name="twitter:description" content="300-coin Solana meme survey: CoinGecko marks vs indicative Jupiter USDC quotes. No transaction.">
   <meta name="twitter:image" content="og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link href="style.css" rel="stylesheet">
@@ -22,15 +22,18 @@
 <body>
 <header>
   <a href="./" class="brand"><i></i>Exit Print</a>
-  <span class="mono" id="issue"></span>
+  <nav class="tabs" aria-label="Dataset view">
+    <button id="tab-survey" aria-pressed="true">Survey (300 coins)</button>
+    <button id="tab-issue" aria-pressed="false">First issue (19 tokens)</button>
+  </nav>
   <button id="how" disabled>Methodology ↗</button>
 </header>
 <main>
   <section class="story">
     <div>
-      <span class="kicker">The Solana blind test</span>
-      <h1>Would you bet on the <em>bigger</em> coin?</h1>
-      <p id="lede" role="status">Loading recorded Solana quotes…</p>
+      <span class="kicker" id="kicker">300-coin Solana meme survey</span>
+      <h1 id="headline">Same market cap, coin-toss exit.</h1>
+      <p id="lede" role="status">Loading recorded Solana survey…</p>
       <p id="notice" role="status" hidden></p>
       <div id="sizes" aria-label="Position value" role="group"></div>
     </div>
@@ -38,17 +41,53 @@
   </section>
   <div class="source"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a> · <a href="https://developers.jup.ag/docs/swap/order-and-execute">Jupiter quotes</a> · <span id="period"></span> Indicative quotes; no transaction.</div>
   <section class="data" hidden>
-    <div class="tools"><span class="kicker">The evidence</span><a href="issue.json" download>Download issue ↓</a></div>
+    <div class="tools"><span class="kicker" id="evidence-kicker">The evidence</span><a id="download-link" href="survey.json" download>Download survey ↓</a></div>
     <h2 id="finding"></h2>
     <p id="context"></p>
     <div id="counts"></div>
-    <div class="tools"><h3>Every token in the snapshot</h3><button id="sort">Sort by quote ↓</button></div>
-    <table>
-      <thead><tr><th>Token</th><th>Cap</th><th class="wide">Quote vs mark</th><th>USDC quoted</th><th>Gap</th><th></th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="source">Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>. Tap a ticker for mint, price, route venues and raw amounts. Gaps include price drift, fees and venue differences, not just price impact.</p>
-    <p class="source">Issue fingerprint (SHA-256 of fetched issue.json bytes): <code id="fingerprint"></code></p>
+
+    <div id="survey-panels">
+      <div class="panel-block">
+        <div class="tools">
+          <h3>Which CoinGecko field predicts exit?</h3>
+          <span class="mono">Spearman ρ vs quote ratio</span>
+        </div>
+        <p class="source">Rank correlation across all valid coins at each position size (average-rank ties). Market cap leads overall, yet within a 1–25% cap band pair outcomes remain ~49% coin tosses.</p>
+        <div class="table-scroll">
+        <table id="spearman-table">
+          <thead>
+            <tr><th>Field</th><th>$100</th><th>$1,000</th><th>$10,000</th><th>$100,000</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="tools">
+          <h3>Market cap vs $10,000 quote ratio</h3>
+          <span class="mono" id="scatter-readout">Tap or hover a point</span>
+        </div>
+        <p class="source">Each dot is one valid coin (n = 277 quoted at $10k). Horizontal dashed lines show 90% and the 82.3% median quote ratio.</p>
+        <div id="scatter-wrap"></div>
+      </div>
+
+      <div class="panel-block caveats">
+        <h3>Caveats &amp; provenance</h3>
+        <ul id="caveats-list"></ul>
+      </div>
+    </div>
+
+    <div id="issue-panels" hidden>
+      <div class="tools"><h3>Every token in the snapshot</h3><button id="sort">Sort by quote ↓</button></div>
+      <table id="issue-table">
+        <thead><tr><th>Token</th><th>Cap</th><th class="wide">Quote vs mark</th><th>USDC quoted</th><th>Gap</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="source">Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>. Tap a ticker for mint, price, route venues and raw amounts. Gaps include price drift, fees and venue differences, not just price impact.</p>
+    </div>
+
+    <p class="source"><span id="fingerprint-label">Survey fingerprint (SHA-256 of fetched survey.json bytes):</span> <code id="fingerprint"></code></p>
   </section>
 </main>
 <footer><a href="./" class="brand"><i></i>Exit Print</a><span>Solana mainnet / Read-only research</span></footer>

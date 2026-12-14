@@ -1,32 +1,43 @@
 # Exit Print
 
-A five-round Solana blind comparison of indicative quotes and a reproducible data story. Built in December 2026 for Long Tail, Analytics, Data & Media. No wallet, recommendations, modelled depth or executed trades.
+A 300-coin Solana meme liquidity survey and interactive blind comparison of indicative Jupiter USDC quotes vs CoinGecko marks. Built in December 2026 for Long Tail, Analytics, Data & Media. No wallet, recommendations, modelled depth or executed trades.
 
-![Challenge](assets/challenge.png)
+**Headline finding (2026-12-12 survey, 300 coins, 281 valid, 19 skipped):**
+Among similar-cap Solana meme coins (1%–25% cap gap), the smaller-cap coin got the higher indicative Jupiter quote in **~49%** of decisive pairs at every size (`$100`: 1,271 / 2,615 · `$1k`: 1,760 / 3,579 · `$10k`: 1,993 / 4,076 · `$100k`: 1,963 / 3,988). At `$10k`, the median coin quoted **82.3%** of its CoinGecko mark (`205` of `277` below 90%); at `$100k`, the median was **32.2%**. Market cap is the strongest single CoinGecko predictor of `$10k` quote ratio (Spearman `0.677` vs FDV `0.670`, 24h volume `0.527`, vol/cap `0.308`), yet fails to separate adjacent coins.
 
 ## Try it
 
-With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localhost:4173. No install, keys or database required. Guess which token Jupiter quotes more USDC for. Inspect Evidence for the four-size comparison. Copy challenge links share the question, not the result. Scroll for every comparable pair's aggregate and open a token for the source inputs. Publish `site/` on a static host. Use immutable paths per issue if archiving; a shared link on a mutable deployment opens the latest issue.
+With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localhost:4173. No install, keys or database required.
+- **Survey (300 coins, default):** draws random decisive band pairs at the chosen position size (`$100`, `$1,000`, `$10,000`, `$100,000`), shows the haircut strip, Spearman predictor table, log-cap vs `$10k` quote ratio scatter plot, SHA-256 fingerprint, and caveats.
+- **First issue (19 tokens):** secondary tab preserving the original 19-token recorded snapshot and sortable token table.
 
 ## Reproduce
 
-`npm test` verifies math, URL construction, pair eligibility and issue consistency. `npm run collect` fetches a **new** snapshot, not an exact replay. Optional collector-only values are documented in `.env.example`. Leave them blank for public endpoints. Never serve the repository root. Allow several minutes for sequential requests. The last published issue survives failed collection. Run the tests before publishing.
+- `npm test` runs all unit tests, the golden survey test against `site/survey.json`, and refusal tests for corrupted payloads.
+- `node scripts/analyze-survey.mjs` recomputes the authoritative survey statistics from `site/survey.json`.
+- To collect a **new** 300-coin survey (not an exact replay):
+  ```bash
+  COINGECKO_API_KEY=... SOLANA_RPC_URL=... node scripts/survey.js
+  ```
+- `npm run collect` fetches a new 19-token issue (`scripts/collect.js`). Optional collector-only values are documented in `.env.example`. Never serve the repository root or commit `.env`.
 
 ## CoinGecko API
 
-[Data by CoinGecko API](https://www.coingecko.com/en/api). `/coins/list?include_platform=true` identifies the Solana mint for each manually selected coin. `/coins/markets` supplies full precision USD marks, cap and source times. Missing or stale marks stop the run. The published JSON includes the request path and captured inputs. This is a small convenience sample, not a representative index.
+[Data by CoinGecko API](https://www.coingecko.com/en/api).
+- `scripts/survey.js` queries `/coins/markets?vs_currency=usd&category=solana-meme-coins&order=market_cap_desc&per_page=250&precision=full&page=` for the top 300 Solana meme coins by market cap, and `/coins/list?include_platform=true` to map IDs to Solana mints.
+- Coins with marks older than 15 minutes are recorded as skipped (`19` of `300` in the included survey).
+- `scripts/collect.js` uses `/coins/list?include_platform=true` and `/coins/markets` for the 19-token issue.
 
 ## Solana
 
-Finalized `getMultipleAccounts` checks mint initialization and decimals. For a nominal USD mark M and USD price P, input is `floor(M × 10^decimals / P)`. Jupiter Swap V2 `/order` quotes exact input against native USDC. No taker, signature or funds required. Raw amounts, venue labels and retrieval times are retained. Divide output by 1,000,000. Missing quotes are unavailable, never zero.
+Finalized `getMultipleAccounts` checks mint initialization and decimals at the recorded slot (`480715094` in `site/survey.json`). For a nominal USD mark `M` and USD price `P`, input is `floor(M × 10^decimals / P)`. Jupiter Swap V2 `/order` quotes exact input against native USDC (`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`). No taker, signature or funds required. Missing quotes are `null`, never zero.
 
-![Quote comparison](assets/ladder.png)
+## Limits & Interpretation
 
-## Interpretation
-
-For every pair whose caps differ by at least 1%, the band also requires `larger cap / smaller cap ≤ 1.25`. A pair is decisive only when its absolute quote difference is at least 0.5% of position size. Only decisive band pairs appear in the quiz; its headline also reports the decisive count across all 19 tokens without the 25% upper band. Questions select the five widest decisive gaps per size. The 19 tokens are a hand-picked convenience sample of well-known memes, not a long-tail sample, and the issue is one ~95-second snapshot. Pairs share tokens. Sequential quotes, mark age, spread, fees and USDC parity assumptions mean the difference isn't pure slippage. Quotes are indicative, no transaction is executed, and there is no inference about future returns.
-
-![Evidence](assets/evidence.png)
+- **Indicative quotes only, not sales:** Jupiter ExactIn quotes are unexecuted routes; execution slippage, priority fees, and USDC depegs are not modeled.
+- **One ~23-minute pass:** Survey marks and quotes were captured sequentially from `2026-12-12 19:01:05 UTC` to `19:23:57 UTC`; marks can drift up to 15 minutes.
+- **Overlapping pairs:** Band pairs (`1%–25%` cap gap, `|diff| >= 0.5%` of size) reuse tokens and are not statistically independent.
+- **Strict client validation:** The browser validates timestamps, Base58 32-byte mints, unique IDs/mints, quote bounds, and minimum pair counts before rendering; corrupted payloads show a refusal with no numbers.
 
 ## Ownership and recovery
 

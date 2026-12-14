@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  units,orderURL,proceeds,pairs,allPairs,pair,stats,sizes,usdc,tieShare,capGap,validateIssue
+  units,orderURL,proceeds,pairs,allPairs,pair,stats,sizes,usdc,tieShare,capGap,validateIssue,
+  validateSurvey,normalizeSurvey,spearman,surveySummary
 } from '../site/model.js'
 import issue from '../site/issue.json' with {type:'json'}
+import survey from '../site/survey.json' with {type:'json'}
 
 test('decimal and exponential marks floor without float error',()=>{
   assert.equal(units(100,0.1,6),'1000000000')
@@ -137,4 +139,58 @@ test('allow a marked missing route and refuse stale or mis-sized observations',(
   const stale=structuredClone(issue)
   stale.rows[0].asOf=new Date(Date.parse(issue.started)-900001).toISOString()
   assert.throws(()=>validateIssue(stale),/mark/)
+})
+
+test('golden survey test reproduces authoritative analyze-survey.mjs numbers',()=>{
+  assert.equal(validateSurvey(survey),survey)
+  const norm=normalizeSurvey(survey)
+  assert.equal(norm.totalRows,300)
+  assert.equal(norm.skippedRows.length,19)
+  assert.equal(norm.rows.length,281)
+
+  const expectedBand={
+    100:{pairs:4202,decisive:2615,reversals:1271},
+    1000:{pairs:4202,decisive:3579,reversals:1760},
+    10000:{pairs:4202,decisive:4076,reversals:1993},
+    100000:{pairs:4088,decisive:3988,reversals:1963},
+  }
+  const s100=surveySummary(norm.rows,100)
+  const s1k=surveySummary(norm.rows,1000)
+  const s10k=surveySummary(norm.rows,10000)
+  const s100k=surveySummary(norm.rows,100000)
+
+  for(const [k,summary] of [[100,s100],[1000,s1k],[10000,s10k],[100000,s100k]]){
+    assert.deepEqual(summary.band,expectedBand[k])
+  }
+  assert.equal(s10k.n,277)
+  assert.equal(s10k.medianRatio.toFixed(4),'0.8231')
+  assert.equal(s10k.below90,205)
+  assert.equal(s100k.medianRatio.toFixed(4),'0.3216')
+  assert.equal(s10k.correlations.cap.toFixed(3),'0.677')
+  assert.equal(s10k.correlations.fdv.toFixed(3),'0.670')
+  assert.equal(s10k.correlations.volume.toFixed(3),'0.527')
+  assert.equal(s10k.correlations.volCap.toFixed(3),'0.308')
+  assert.equal(spearman([1,2,2,4],[10,20,30,40]).toFixed(3),'0.949')
+})
+
+test('validateSurvey refuses corrupted survey payloads',()=>{
+  const badCategory=structuredClone(survey)
+  badCategory.categoryPath='coins/markets?wrong=1'
+  assert.throws(()=>validateSurvey(badCategory),/header/)
+
+  const dupId=structuredClone(survey)
+  dupId.rows[1].id=dupId.rows[0].id
+  assert.throws(()=>validateSurvey(dupId),/header/)
+
+  const badMint=structuredClone(survey)
+  badMint.rows[0].mint=usdc
+  assert.throws(()=>validateSurvey(badMint),/mint/)
+
+  const badTs=structuredClone(survey)
+  badTs.started=badTs.started.replace('Z','')
+  assert.throws(()=>validateSurvey(badTs),/header/)
+
+  const inflated=structuredClone(survey)
+  inflated.rows[0].quotes[100].out='126000000'
+  assert.throws(()=>validateSurvey(inflated),/quote/)
 })
