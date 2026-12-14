@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   units,orderURL,proceeds,pairs,allPairs,pair,stats,sizes,usdc,tieShare,capGap,validateIssue,
-  validateSurvey,normalizeSurvey,spearman,surveySummary
+  validateSurvey,normalizeSurvey,spearman,surveyLede,surveySummary
 } from '../site/model.js'
 import issue from '../site/issue.json' with {type:'json'}
 import survey from '../site/survey.json' with {type:'json'}
@@ -163,6 +163,8 @@ test('golden survey test reproduces authoritative analyze-survey.mjs numbers',()
     assert.deepEqual(summary.band,expectedBand[k])
   }
   assert.equal(s10k.n,277)
+  assert.deepEqual(surveyLede(10000,s10k.band).match(/1,993 of 4,076/g),['1,993 of 4,076'])
+  assert.match(surveyLede(100000,s100k.band),/\$100,000.*1,963 of 3,988/)
   assert.equal(s10k.medianRatio.toFixed(4),'0.8231')
   assert.equal(s10k.below90,205)
   assert.equal(s100k.medianRatio.toFixed(4),'0.3216')

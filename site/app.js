@@ -1,6 +1,6 @@
 import {
   sizes, pairs, proceeds, stats, orderURL,
-  validateIssue, validateSurvey, normalizeSurvey, surveySummary
+  validateIssue, validateSurvey, normalizeSurvey, surveyLede, surveySummary
 } from './model.js'
 
 const $ = s => document.querySelector(s)
@@ -254,7 +254,7 @@ function renderSurvey(survey, fingerprint) {
   function draw() {
     const s = summaries[size]
     const b = s.band
-    $('#lede').textContent = `Among similar-cap Solana memes, the smaller coin got the higher indicative quote in 49% of decisive pairs ($10k: 1,993 of 4,076). At ${money(size)}: ${fmt(b.reversals)} of ${fmt(b.decisive)} decisive pairs.`
+    $('#lede').textContent = surveyLede(size, b)
     $('#sizes').innerHTML = sizes.map(k => `<button aria-pressed="${k === size}">${money(k)}</button>`).join('')
     $('#finding').textContent = `At ${money(size)}, the median coin quoted ${fmt(s.medianRatio * 100, 1)}% of its CoinGecko mark`
     $('#context').textContent = `${s.below90} of ${s.n} quoted coins lost more than 10% vs mark at ${money(size)} (${s.below50} lost >50%). Across the ${rows.length} valid coins, ${fmt(b.pairs)} pairs fell inside the 1%–25% cap band.`

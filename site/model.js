@@ -1,4 +1,12 @@
 export const sizes = [100, 1000, 10000, 100000]
+
+export function surveyLede(size, { decisive, reversals }) {
+  const fmt = n => n.toLocaleString('en-US')
+  const base = `At $${fmt(size)}, the smaller of two similar-cap Solana meme coins`
+  if (!decisive) return `${base} had no decisive matchups.`
+  const pct = Math.round(100 * reversals / decisive)
+  return `${base} got the higher indicative quote in ${pct}% of decisive pairs (${fmt(reversals)} of ${fmt(decisive)}).`
+}
 export const usdc = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
 export const tieShare = 0.005
 export const capGap = 0.01

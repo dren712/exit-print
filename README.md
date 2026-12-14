@@ -7,6 +7,8 @@ Among similar-cap Solana meme coins (1%–25% cap gap), the smaller-cap coin got
 
 ## Try it
 
+![Exit Print 300-coin liquidity survey](docs/screenshots/01-survey-desktop.png)
+
 With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localhost:4173. No install, keys or database required.
 - **Survey (300 coins, default):** draws random decisive band pairs at the chosen position size (`$100`, `$1,000`, `$10,000`, `$100,000`), shows the haircut strip, Spearman predictor table, log-cap vs `$10k` quote ratio scatter plot, SHA-256 fingerprint, and caveats.
 - **First issue (19 tokens):** secondary tab preserving the original 19-token recorded snapshot and sortable token table.
@@ -21,14 +23,16 @@ With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localho
   ```
 - `npm run collect` fetches a new 19-token issue (`scripts/collect.js`). Optional collector-only values are documented in `.env.example`. Never serve the repository root or commit `.env`.
 
-## CoinGecko API
+For Vercel, import with the Other preset; the static `site/` output requires no project secrets.
+
+## How CoinGecko API is used
 
 [Data by CoinGecko API](https://www.coingecko.com/en/api).
 - `scripts/survey.js` queries `/coins/markets?vs_currency=usd&category=solana-meme-coins&order=market_cap_desc&per_page=250&precision=full&page=` for the top 300 Solana meme coins by market cap, and `/coins/list?include_platform=true` to map IDs to Solana mints.
 - Coins with marks older than 15 minutes are recorded as skipped (`19` of `300` in the included survey).
 - `scripts/collect.js` uses `/coins/list?include_platform=true` and `/coins/markets` for the 19-token issue.
 
-## Solana
+## Solana integration
 
 Finalized `getMultipleAccounts` checks mint initialization and decimals at the recorded slot (`480715094` in `site/survey.json`). For a nominal USD mark `M` and USD price `P`, input is `floor(M × 10^decimals / P)`. Jupiter Swap V2 `/order` quotes exact input against native USDC (`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`). No taker, signature or funds required. Missing quotes are `null`, never zero.
 
