@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Exit Print — Same market cap, coin-toss exit.">
   <meta property="og:description" content="Among similar-cap Solana memes, the smaller coin got the higher indicative quote in 49% of decisive pairs ($10k: 1,993 of 4,076).">
-  <meta property="og:image" content="og.png">
+  <meta property="og:image" content="https://exit-print-long-tail.vercel.app/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,12 +21,12 @@
 </head>
 <body>
 <header>
-  <a href="./" class="brand"><i></i>Exit Print</a>
+  <a href="./" class="brand"><img src="favicon.svg" width="32" height="32" alt="">Exit Print</a>
   <nav class="tabs" aria-label="Dataset view">
     <button id="tab-survey" aria-pressed="true">Survey (300 coins)</button>
     <button id="tab-issue" aria-pressed="false">First issue (19 tokens)</button>
   </nav>
-  <button id="how" disabled>Methodology ↗</button>
+  <div class="nav-meta"><span class="network">Solana mainnet</span><button id="how" disabled>Methodology ↗</button></div>
 </header>
 <main>
   <section class="story">
@@ -36,6 +36,7 @@
       <p id="lede" role="status">Loading recorded Solana survey…</p>
       <p id="notice" role="status" hidden></p>
       <div id="sizes" aria-label="Position value" role="group"></div>
+      <a class="evidence-cta" href="#finding">Inspect the evidence ↓</a>
     </div>
     <article id="ticket" aria-live="polite"><div aria-hidden="true"><span class="loading-line"></span><br><span class="loading-line"></span></div></article>
   </section>
@@ -90,7 +91,7 @@
     <p class="source"><span id="fingerprint-label">Survey fingerprint (SHA-256 of fetched survey.json bytes):</span> <code id="fingerprint"></code></p>
   </section>
 </main>
-<footer><a href="./" class="brand"><i></i>Exit Print</a><span>Solana mainnet / Read-only research</span></footer>
+<footer><a href="./" class="brand">Exit Print</a><div><a href="https://www.coingecko.com/en/api">CoinGecko API</a><a href="https://github.com/dren712/exit-print">GitHub ↗</a><a href="https://solana.com">Solana ↗</a></div></footer>
 <dialog aria-labelledby="detail-title"><form method="dialog"><button>Close ×</button></form><div id="content"></div></dialog>
 <script type="module" src="app.js"></script>
 </body></html>
