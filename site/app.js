@@ -144,6 +144,8 @@ function renderSurvey(survey, fingerprint) {
     <p>Survey fingerprint (SHA-256): <code>${fingerprint}</code></p>`)
 
   function coinModal(r) {
+    const out = proceeds(r, 10000)
+    const share = '/api/share?' + new URLSearchParams({coin:r.id})
     modal(`<h3>${esc(r.ticker)} · ${cap(r)} cap</h3><dl>
       <dt>CoinGecko mark · ${date(r.asOf)}</dt><dd><a href="https://www.coingecko.com/en/coins/${esc(r.id)}">$${r.price} · ${money(r.cap)} cap · ${money(r.fdv)} FDV · ${money(r.volume)} 24h vol</a></dd>
       <dt>Solana mint · ${r.decimals} decimals</dt><dd>${mintLink(r.mint)}</dd>
@@ -153,7 +155,8 @@ function renderSurvey(survey, fingerprint) {
         return `<dt>${money(k)} Jupiter ExactIn · ${date(q.at)}</dt><dd>${outVal === null ? esc(q.why || 'No route') : `${fmt(outVal, 2)} USDC (${fmt(100 * outVal / k, 1)}% of mark)`}</dd>`
       }).join('')}
       </dl>
-      <p>Indicative quotes only; no transaction was sent.</p>`)
+      <p>Indicative quotes only; no transaction was sent.</p>
+      ${out === null ? '' : `<p><strong>$10k of ${esc(r.ticker)} quoted ${fmt(out / 100)}% of its mark.</strong></p><a href="${esc(share)}" target="_blank" rel="noopener">Open share card ↗</a>`}`)
   }
 
   function renderCard() {
@@ -269,6 +272,7 @@ function renderSurvey(survey, fingerprint) {
   function draw() {
     const s = summaries[size]
     const b = s.band
+    $('#headline').textContent = b.decisive ? `Similar market cap? A ${Math.round(100 * b.reversals / b.decisive)}% coin toss.` : 'Similar market cap, uncertain exit.'
     $('#lede').textContent = surveyLede(size, b)
     $('#sizes').innerHTML = sizes.map(k => `<button aria-pressed="${k === size}">${money(k)}</button>`).join('')
     $('#finding').textContent = `At ${money(size)}, the median coin quoted ${fmt(s.medianRatio * 100, 1)}% of its CoinGecko mark`
@@ -297,6 +301,8 @@ function renderSurvey(survey, fingerprint) {
   renderScatter()
   renderCaveats()
   draw()
+  const selectedCoin = rows.find(row => row.id === params.get('coin'))
+  if (selectedCoin) coinModal(selectedCoin)
 }
 
 function renderIssue(issue, fingerprint) {
