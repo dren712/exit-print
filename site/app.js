@@ -158,9 +158,12 @@ function renderSurvey(survey, fingerprint) {
       </dl>
       <p>Indicative quotes only; no transaction was sent.</p>
       ${out === null ? '' : `<p><strong>$10k of ${esc(r.ticker)} quoted ${fmt(out / 100)}% of its mark.</strong></p><a href="${esc(share)}" target="_blank" rel="noopener">Open share card ↗</a>`}
-      <p><button type="button" id="verify-survey-row">Verify this row on Solana</button></p>
-      <p>Devnet stores the snapshot root. Quote data and this proof check stay off-chain.</p>
-      <p role="status" id="verify-survey-status"></p>`)
+      <section class="row-proof" aria-labelledby="row-proof-title">
+        <h4 id="row-proof-title">Snapshot proof <span>Devnet lookup</span></h4>
+        <p>This reads the registry on devnet, not mainnet. The survey and Merkle proof are checked in your browser.</p>
+        <button type="button" id="verify-survey-row">Verify this row on Solana</button>
+        <p role="status" id="verify-survey-status"></p>
+      </section>`)
     const verify = $('#verify-survey-row')
     const status = $('#verify-survey-status')
     verify.onclick = async () => {
