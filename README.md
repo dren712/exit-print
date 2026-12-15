@@ -42,22 +42,22 @@ The Anchor program in `programs/survey-registry` lets a publisher create one imm
 
 - **On-chain:** Only the snapshot commitment and metadata are stored. `verify_row` checks a positional proof for a row hash against that commitment, requires a mint owned by the SPL Token or Token-2022 program, and emits an event without writing any state.
 - **Off-chain:** The survey data and methodology text stay in the app. **Verify this row on Solana** reads the pinned publisher's finalized snapshot account and checks the displayed row's Merkle proof in the browser. No wallet or transaction is needed. A match proves inclusion in the publisher's snapshot, not that CoinGecko or Jupiter independently attested to the numbers or that a trade executed.
-- **Public devnet:** Deployment and the publish transaction are pending. No registry program is deployed to mainnet.
+- **Public devnet:** Program [`2LvoWTvAHe6ZQTomM7BNkxW7at8Q8vGtZDPGCxEZCCAm`](https://solscan.io/account/2LvoWTvAHe6ZQTomM7BNkxW7at8Q8vGtZDPGCxEZCCAm?cluster=devnet) · [snapshot v1 PDA](https://solscan.io/account/A7SHNrozskncv2nHh4VgQfRKktfRyhTHZzTYE6mQq2f5?cluster=devnet) · [`publish_snapshot` transaction](https://solscan.io/tx/3Pc7f6j98Krz4DWVX67LqCcXfADesfNtMzPXFfd6K1jFJz4JWyy9VfC4TpjysDwvpZCmtACbb1fS8QerqmDYcdce?cluster=devnet) · [`verify_row` transaction (COAL)](https://solscan.io/tx/4J5VKGB8Z6QNoVvm6d6XT8mHqoTWNJxQ3LP3SZLdMHzrTXcjrA6nWfm9T3DZSeteNrX5kcBZvZmfzV1KR7Siwv7L?cluster=devnet). No registry program is deployed to mainnet.
 
 #### Mainnet fork (local validator)
 
-The fork cloned the real BONK and WIF mint accounts from Solana mainnet. The registry was deployed to the local validator only. The Anchor integration suite passed all six tests/subtests, including altered proof, wrong mint, and duplicate version rejection. A separate demo published the snapshot and verified the BONK row against its cloned mint:
+The local fork cloned the real BONK and WIF mint accounts from Solana mainnet. The Anchor integration suite passed all six tests/subtests against the SBPF v3 build, including altered proof, wrong mint, and duplicate version rejection. A separate demo published the snapshot and verified the BONK row against its cloned mint:
 
 | Local transaction | Slot | Signature | Runtime result |
 | --- | ---: | --- | --- |
-| `PublishSnapshot` | 351 | `XCrDGuSve8CYyvFwGpJbpM2HvqAMyD68BdNmunph2MxbMc9jcsrrGQnWmhSPSXduZMvGG8Pg6VvfwvubKY2B3hs` | Program success · 7,685 CU |
-| `VerifyRow` (BONK) | 384 | `32BoPNuPnuEMHvmhf7v5mXpukFpvJtmG7oriWAQfKGVqf4o7LSSauVqzEDFfyX6G96cTLrFSURQmL3c9N17nUf7H` | Program success · 6,030 CU |
+| `PublishSnapshot` | 196 | `4MiJZtgmd4qz9qkMTJFNuj2qbFxTAQmpFQzrwh1mxA7UyDcdHas6AEhQdXj8KMGXZamAXCEdecqxcpTt8byL8tCL` | Program success · 7,539 CU |
+| `VerifyRow` (BONK) | 230 | `5QkTGzv4NM4AfZWsnddhCiDKay6BBTtGKR5h6STqdUrYp47svoCajC11SBQj7gQ2niN2i6aBaZZqEV8yxPKr3eH` | Program success · 5,990 CU |
 
-These are local signatures, not Solscan links. To reproduce with Node 22, Solana CLI and SBF platform tools v1.52:
+These are local signatures, not Solscan links. To reproduce with Node 22, Solana CLI v4, and `cargo-build-sbf` v4.6.0 on your PATH:
 
 ```bash
 npm ci --prefix migrations
-cargo build-sbf --tools-version v1.52
+cargo build-sbf --arch v3 --tools-version v1.56
 solana-test-validator --url mainnet-beta --rpc-port 18999 \
   --ledger ./target/registry-fork-ledger \
   --clone DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 \
