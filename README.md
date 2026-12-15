@@ -1,6 +1,8 @@
 # Exit Print
 
-A 300-coin Solana meme liquidity survey and interactive blind comparison of indicative Jupiter USDC quotes vs CoinGecko marks. Built in December 2026 for Long Tail, Analytics, Data & Media. No wallet, recommendations, modelled depth or executed trades.
+Exit Print is for readers who want to know how much a Solana token might actually quote for, not just how big its market cap looks. It compares recorded Jupiter quotes with CoinGecko prices across 300 meme coins. Built for the Long Tail Analytics, Data & Media track. No wallet is required, and no sales were executed.
+
+[Explore the live survey](https://exit-print-long-tail.vercel.app)
 
 **Headline finding (2026-12-12 survey, 300 coins, 281 valid, 19 skipped):**
 Among similar-cap Solana meme coins (1%–25% cap gap), the smaller-cap coin got the higher indicative Jupiter quote in **~49%** of decisive pairs at every size (`$100`: 1,271 / 2,615 · `$1k`: 1,760 / 3,579 · `$10k`: 1,993 / 4,076 · `$100k`: 1,963 / 3,988). At `$10k`, the median coin quoted **82.3%** of its CoinGecko mark (`205` of `277` below 90%); at `$100k`, the median was **32.2%**. Market cap is the strongest single CoinGecko predictor of `$10k` quote ratio (Spearman `0.677` vs FDV `0.670`, 24h volume `0.527`, vol/cap `0.308`), yet fails to separate adjacent coins.
@@ -17,9 +19,9 @@ With Node 22.9+ and Python 3 installed, run `npm start` and visit http://localho
 
 - `npm test` runs all unit tests, the golden survey test against `site/survey.json`, and refusal tests for corrupted payloads.
 - `node scripts/analyze-survey.mjs` recomputes the authoritative survey statistics from `site/survey.json`.
-- To collect a **new** 300-coin survey (not an exact replay):
+- To collect a **new** 300-coin survey (not an exact replay), set the collector variables from [`.env.example`](.env.example) in a private local `.env` file:
   ```bash
-  COINGECKO_API_KEY=... SOLANA_RPC_URL=... node scripts/survey.js
+  node --env-file=.env scripts/survey.js
   ```
 - `npm run collect` fetches a new 19-token issue (`scripts/collect.js`). Optional collector-only values are documented in `.env.example`. Never serve the repository root or commit `.env`.
 
@@ -74,14 +76,14 @@ node migrations/registry.mjs proof  # prints the BONK row hash and Merkle proof 
 
 To replay the demo transactions, set `ANCHOR_WALLET` to your own locally funded wallet file and run `node migrations/registry.mjs publish http://127.0.0.1:18999` followed by `node migrations/registry.mjs verify http://127.0.0.1:18999`. Store keypairs outside the repository.
 
-## Limits & Interpretation
+## Limits and interpretation
 
 - **Indicative quotes only, not sales:** Jupiter ExactIn quotes are unexecuted routes; execution slippage, priority fees, and USDC depegs are not modeled.
 - **One ~23-minute pass:** Survey marks and quotes were captured sequentially from `2026-12-12 19:01:05 UTC` to `19:23:57 UTC`; marks can drift up to 15 minutes.
 - **Overlapping pairs:** Band pairs (`1%–25%` cap gap, `|diff| >= 0.5%` of size) reuse tokens and are not statistically independent.
 - **Strict client validation:** The browser validates timestamps, Base58 32-byte mints, unique IDs/mints, quote bounds, and minimum pair counts before rendering; corrupted payloads show a refusal with no numbers.
 
-## Ownership and recovery
+## Architecture, data validation and recovery
 
 `CoinGecko marks + finalized RPC mints → offline collector → Jupiter quotes → validated atomic issue → read-only browser → local choices / URL`
 
