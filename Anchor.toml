@@ -1,0 +1,15 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[programs.localnet]
+survey_registry = "2LvoWTvAHe6ZQTomM7BNkxW7at8Q8vGtZDPGCxEZCCAm"
+
+[programs.devnet]
+survey_registry = "2LvoWTvAHe6ZQTomM7BNkxW7at8Q8vGtZDPGCxEZCCAm"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.private/exit-print-deployer-keypair.json"
+
+[scripts]
+test = "node --test tests/survey-registry.integration.js"

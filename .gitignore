@@ -6,3 +6,6 @@ node_modules/
 archive/
 assets/*.mp4
 assets/*.wav
+target/
+.anchor/
+*-keypair.json

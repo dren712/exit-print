@@ -2,6 +2,7 @@ import {
   sizes, pairs, proceeds, stats, orderURL,
   validateIssue, validateSurvey, normalizeSurvey, surveyLede, surveySummary
 } from './model.js'
+import {verifySurveyRow} from './survey-registry.js'
 
 const $ = s => document.querySelector(s)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -156,7 +157,26 @@ function renderSurvey(survey, fingerprint) {
       }).join('')}
       </dl>
       <p>Indicative quotes only; no transaction was sent.</p>
-      ${out === null ? '' : `<p><strong>$10k of ${esc(r.ticker)} quoted ${fmt(out / 100)}% of its mark.</strong></p><a href="${esc(share)}" target="_blank" rel="noopener">Open share card ↗</a>`}`)
+      ${out === null ? '' : `<p><strong>$10k of ${esc(r.ticker)} quoted ${fmt(out / 100)}% of its mark.</strong></p><a href="${esc(share)}" target="_blank" rel="noopener">Open share card ↗</a>`}
+      <p><button type="button" id="verify-survey-row">Verify this row on Solana</button></p>
+      <p>Devnet stores the snapshot root. Quote data and this proof check stay off-chain.</p>
+      <p role="status" id="verify-survey-status"></p>`)
+    const verify = $('#verify-survey-row')
+    const status = $('#verify-survey-status')
+    verify.onclick = async () => {
+      verify.disabled = true
+      status.textContent = 'Reading the finalized snapshot on Solana devnet…'
+      try {
+        const matches = await verifySurveyRow(state.survey.raw, r.mint)
+        status.textContent = matches
+          ? 'Row matches the published Solana devnet snapshot.'
+          : 'Row does not match the published snapshot.'
+      } catch {
+        status.textContent = 'Solana devnet snapshot unavailable. Row not verified.'
+      } finally {
+        verify.disabled = false
+      }
+    }
   }
 
   function renderCard() {

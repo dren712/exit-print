@@ -36,6 +36,44 @@ For Vercel, import with the Other preset; the static `site/` output requires no 
 
 Finalized `getMultipleAccounts` checks mint initialization and decimals at the recorded slot (`480715094` in `site/survey.json`). For a nominal USD mark `M` and USD price `P`, input is `floor(M × 10^decimals / P)`. Jupiter Swap V2 `/order` quotes exact input against native USDC (`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`). No taker, signature or funds required. Missing quotes are `null`, never zero.
 
+### Survey snapshot registry
+
+The Anchor program in `programs/survey-registry` lets a publisher create one immutable snapshot PDA per version. `publish_snapshot` stores the publisher, version, SHA-256 Merkle root, row count, survey start time in Unix seconds, and methodology hash. There is no update or close instruction. Version 1 commits all 300 rows in file order, including skipped rows. Its root is `a62aff8951cd947cda6a6d4477098c2ac7fedf83ee71560b34f34394d786aabe`.
+
+- **On-chain:** Only the snapshot commitment and metadata are stored. `verify_row` checks a positional proof for a row hash against that commitment, requires a mint owned by the SPL Token or Token-2022 program, and emits an event without writing any state.
+- **Off-chain:** The survey data and methodology text stay in the app. **Verify this row on Solana** reads the pinned publisher's finalized snapshot account and checks the displayed row's Merkle proof in the browser. No wallet or transaction is needed. A match proves inclusion in the publisher's snapshot, not that CoinGecko or Jupiter independently attested to the numbers or that a trade executed.
+- **Public devnet:** Deployment and the publish transaction are pending. No registry program is deployed to mainnet.
+
+#### Mainnet fork (local validator)
+
+The fork cloned the real BONK and WIF mint accounts from Solana mainnet. The registry was deployed to the local validator only. The Anchor integration suite passed all six tests/subtests, including altered proof, wrong mint, and duplicate version rejection. A separate demo published the snapshot and verified the BONK row against its cloned mint:
+
+| Local transaction | Slot | Signature | Runtime result |
+| --- | ---: | --- | --- |
+| `PublishSnapshot` | 351 | `XCrDGuSve8CYyvFwGpJbpM2HvqAMyD68BdNmunph2MxbMc9jcsrrGQnWmhSPSXduZMvGG8Pg6VvfwvubKY2B3hs` | Program success · 7,685 CU |
+| `VerifyRow` (BONK) | 384 | `32BoPNuPnuEMHvmhf7v5mXpukFpvJtmG7oriWAQfKGVqf4o7LSSauVqzEDFfyX6G96cTLrFSURQmL3c9N17nUf7H` | Program success · 6,030 CU |
+
+These are local signatures, not Solscan links. To reproduce with Node 22, Solana CLI and SBF platform tools v1.52:
+
+```bash
+npm ci --prefix migrations
+cargo build-sbf --tools-version v1.52
+solana-test-validator --url mainnet-beta --rpc-port 18999 \
+  --ledger ./target/registry-fork-ledger \
+  --clone DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 \
+  --clone EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm \
+  --bpf-program 2LvoWTvAHe6ZQTomM7BNkxW7at8Q8vGtZDPGCxEZCCAm target/deploy/survey_registry.so
+```
+
+In another terminal:
+
+```bash
+ANCHOR_PROVIDER_URL=http://127.0.0.1:18999 node --test tests/survey-registry.integration.js
+node migrations/registry.mjs proof  # prints the BONK row hash and Merkle proof as JSON
+```
+
+To replay the demo transactions, set `ANCHOR_WALLET` to your own locally funded wallet file and run `node migrations/registry.mjs publish http://127.0.0.1:18999` followed by `node migrations/registry.mjs verify http://127.0.0.1:18999`. Store keypairs outside the repository.
+
 ## Limits & Interpretation
 
 - **Indicative quotes only, not sales:** Jupiter ExactIn quotes are unexecuted routes; execution slippage, priority fees, and USDC depegs are not modeled.
