@@ -41,7 +41,7 @@ header button,.tools button,.tools a,form button,.end button{font:bold 14px Aria
 .kicker{color:var(--blue);letter-spacing:.12em}
 .story{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;align-items:center;padding:54px 0 26px}
 h1,h2,h3,p{margin:0}
-h1,h2{font:740 clamp(48px,6vw,75px)/.99 Inter,system-ui,sans-serif;letter-spacing:-.066em;margin:18px 0 20px;text-wrap:balance}
+h1,h2{font:700 clamp(48px,6vw,75px)/1.03 BrandDisplay,Inter,system-ui,sans-serif;letter-spacing:-.045em;margin:18px 0 20px;text-wrap:balance}
 em{color:var(--blue)}
 p{font-size:18px;line-height:1.5;max-width:680px;color:var(--dim)}
 #sizes{border:1px solid var(--rule);gap:0;margin-top:26px;max-width:405px}
